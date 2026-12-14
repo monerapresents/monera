@@ -1,4 +1,5 @@
 try{history.scrollRestoration='manual'}catch(e){}
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 {
 const TG = 'monerapresents';
 /* ── Наборы: названия, тексты и цены правятся здесь ─────────────── */
@@ -24,7 +25,7 @@ const SETS = [
    spots:[[520,845,2.2,'олень'],[470,1050,2,'бархатное кашпо'],[590,770,2.2,'ягоды и шары']]},
 ];
 let avg=.016,wait=0,Q=1;
-const SRC = {drummer:'drummer.jpg?v=20',rider:'rider.jpg?v=20',carousel:'carousel.jpg?v=20',carouselBack:'carousel-back.jpg?v=20',magic:'magic.jpg?v=20',hero:'hero.jpg?v=20',basket:'basket.jpg?v=20',piano:'piano.jpg?v=20',paper:'paper.jpg?v=20'};
+const SRC = {drummer:'drummer.jpg?v=21',rider:'rider.jpg?v=21',carousel:'carousel.jpg?v=21',carouselBack:'carousel-back.jpg?v=21',magic:'magic.jpg?v=21',hero:'hero.jpg?v=21',basket:'basket.jpg?v=21',piano:'piano.jpg?v=21',paper:'paper.jpg?v=21'};
 
 /* вид сцены: фон, центр предмета (u,v), масштаб на компьютере (к высоте) и телефоне (к ширине) */
 const VIEW = {
@@ -175,12 +176,13 @@ if(ok){gl.useProgram(pg);
   for(const u of ['R','T','P','tip','torn','dpr','mob','M','tA','tB','tP','rA','rB','wA','wB','pr','bA','bB','xA','xB','fA','fB','sA','sB','spA','spB','kind'])U[u]=gl.getUniformLocation(pg,u);
   ['tA','tB','tP'].forEach((u,i)=>gl.uniform1i(U[u],i));
 }
-const load=k=>new Promise(res=>{const im=new Image();im.onload=()=>{try{
+/* картинка не загрузилась (плохая сеть) — пробуем ещё до 4 раз, прежде чем сдаться */
+const load=(k,n=0)=>new Promise(res=>{const im=new Image();im.onload=()=>{try{
   dim[k]=[im.naturalWidth,im.naturalHeight];
   const t=tex[k]=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
   gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.MIRRORED_REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.MIRRORED_REPEAT);
-  }catch(e){delete tex[k]}res(im)};im.onerror=()=>res(null);im.src=SRC[k]});
+  }catch(e){delete tex[k]}res(im)};im.onerror=()=>{if(n<4)setTimeout(()=>load(k,n+1).then(res),600*(n+1));else res(null)};im.src=SRC[k]+(n?(SRC[k].includes('?')?'&':'?')+'r='+n:'')});
 const isMob=()=>W<=760||W/H<.9;
 function size(){if(W===innerWidth&&H===cv.clientHeight)return;W=innerWidth;H=cv.clientHeight||innerHeight;D=Math.min(devicePixelRatio||1,2.5,Math.sqrt(5e6/(W*H)))*Q;cv.width=W*D;cv.height=H*D;snowSize()}
 
@@ -334,7 +336,7 @@ function logoMask(im){try{const c=document.createElement('canvas'),w=c.width=840
 
 (async()=>{
   scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));addEventListener('pageshow',()=>{if(!torn)scrollTo(0,0)});
-  {const b=$('.logo');b.style.setProperty('--m','url(logo.png?v=20)');b.classList.add('mask')}
+  {const b=$('.logo');b.style.setProperty('--m','url(logo.png?v=21)');b.classList.add('mask')}
   size();addEventListener('resize',size);new ResizeObserver(size).observe(cv);
   if(ok){const [pim]=await Promise.all([load('paper'),load('hero')]);if(!tex.paper||!tex.hero)ok=false}
   if(!ok){document.body.classList.add('nogl');secs.forEach(s=>{const v=VIEW[s.dataset.scene];if(!v.paper)s.style.setProperty('--pic',`url(${SRC[v.tex]})`)});finish()}
