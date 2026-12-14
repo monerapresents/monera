@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monera Presents</title>
+<meta name="claude:search" content="Лендинг новогодних подарков Monera Presents. Посетитель тянет за бархатную ленту, разрывает бумагу и листает пять наборов с щелкунчиками, каруселью и свечами. Interactive Christmas gift shop landing page with snow, frost transitions and Telegram contact.">
+<meta name="description" content="Пять новогодних подарков Monera: щелкунчики, карусель, корзина и еловая композиция.">
+<meta name="theme-color" content="#e6ded1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300;0,5..1200,400;1,5..1200,300&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20">
+</head>
+<body class="locked">
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="logo" href="#hero" aria-label="Monera Presents, в начало">Monera</a>
+  <button id="music" class="plain" aria-pressed="false">Включить музыку</button>
+</header>
+
+<main id="main">
+  <section class="scene" id="hero" data-scene="hero"><div class="stick"><div class="copy">
+    <h1>Искусство дарить особенное</h1>
+    <p class="desc">Авторские подарочные композиции, в&nbsp;которых каждая деталь создаёт атмосферу праздника</p>
+    <div class="acts"><a class="btn" href="#drummer">Смотреть коллекцию</a></div>
+  </div></div></section>
+</main>
+
+<section class="end" id="all" data-scene="paper">
+  <h2>Какой подарить?</h2>
+  <div class="shelf" id="shelf" tabindex="0" aria-label="Все подарки"></div>
+  <div class="close">
+    <p>Ищете особенный подарок?</p>
+    <p class="sub">Поделитесь своими пожеланиями, а&nbsp;мы позаботимся о&nbsp;каждой детали</p>
+    <a class="btn big tg" href="https://t.me/monerapresents" target="_blank" rel="noopener">Связаться с&nbsp;нами</a>
+    <p class="phone"><a href="https://t.me/monerapresents" target="_blank" rel="noopener">@monerapresents</a></p>
+  </div>
+</section>
+
+<div class="cover" id="cover">
+  <button class="ribbon" id="ribbon" aria-label="Потянуть за ленту и открыть подарок"><i></i></button>
+  <p class="hint" id="hint">Потяните за ленту</p>
+</div>
+<script src="app.js?v=20"></script>
+</body>
+</html>
