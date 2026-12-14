@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#e6ded1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300;0,5..1200,400;1,5..1200,300&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body class="locked">
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -17,7 +17,10 @@
 
 <header class="top">
   <a class="logo" href="#hero" aria-label="Monera Presents, в начало">Monera</a>
-  <button id="music" class="plain" aria-pressed="false">Включить музыку</button>
+  <button id="music" class="snd" aria-pressed="false" aria-label="Включить музыку" title="Включить музыку">
+    <svg class="note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.2V6.4l10-2.2v11.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="6.6" cy="18.3" rx="2.6" ry="2" fill="currentColor"/><ellipse cx="16.6" cy="16" rx="2.6" ry="2" fill="currentColor"/></svg>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
 </header>
 
 <main id="main">
@@ -43,6 +46,6 @@
   <button class="ribbon" id="ribbon" aria-label="Потянуть за ленту и открыть подарок"><i></i></button>
   <p class="hint" id="hint">Потяните за ленту</p>
 </div>
-<script src="app.js?v=21"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>
