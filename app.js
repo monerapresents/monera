@@ -24,7 +24,7 @@ const SETS = [
    spots:[[520,845,2.2,'олень'],[470,1050,2,'бархатное кашпо'],[590,770,2.2,'ягоды и шары']]},
 ];
 let avg=.016,wait=0,Q=1;
-const SRC = {drummer:'img/drummer.jpg?v=20',rider:'img/rider.jpg?v=20',carousel:'img/carousel.jpg?v=20',carouselBack:'img/carousel-back.jpg?v=20',magic:'img/magic.jpg?v=20',hero:'img/hero.jpg?v=20',basket:'img/basket.jpg?v=20',piano:'img/piano.jpg?v=20',paper:'img/paper.jpg?v=20'};
+const SRC = {drummer:'drummer.jpg?v=20',rider:'rider.jpg?v=20',carousel:'carousel.jpg?v=20',carouselBack:'carousel-back.jpg?v=20',magic:'magic.jpg?v=20',hero:'hero.jpg?v=20',basket:'basket.jpg?v=20',piano:'piano.jpg?v=20',paper:'paper.jpg?v=20'};
 
 /* вид сцены: фон, центр предмета (u,v), масштаб на компьютере (к высоте) и телефоне (к ширине) */
 const VIEW = {
@@ -334,7 +334,7 @@ function logoMask(im){try{const c=document.createElement('canvas'),w=c.width=840
 
 (async()=>{
   scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));addEventListener('pageshow',()=>{if(!torn)scrollTo(0,0)});
-  {const b=$('.logo');b.style.setProperty('--m','url(img/logo.png?v=20)');b.classList.add('mask')}
+  {const b=$('.logo');b.style.setProperty('--m','url(logo.png?v=20)');b.classList.add('mask')}
   size();addEventListener('resize',size);new ResizeObserver(size).observe(cv);
   if(ok){const [pim]=await Promise.all([load('paper'),load('hero')]);if(!tex.paper||!tex.hero)ok=false}
   if(!ok){document.body.classList.add('nogl');secs.forEach(s=>{const v=VIEW[s.dataset.scene];if(!v.paper)s.style.setProperty('--pic',`url(${SRC[v.tex]})`)});finish()}
